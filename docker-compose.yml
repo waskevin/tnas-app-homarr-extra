@@ -1,0 +1,11 @@
+services:
+  homarr-extra-tnas:
+    image: ghcr.io/homarr-labs/homarr:v2.15.0
+    restart: unless-stopped
+    user: "1000:1000"
+    ports:
+      - "35561:7575"
+    volumes:
+      - ./appdata:/appdata
+    environment:
+      - SECRET_ENCRYPTION_KEY=GENERATE_AT_DEPLOYMENT
